@@ -7,6 +7,10 @@ use App\Ai\Tools\CreateReplacementRequest;
 use App\Ai\Tools\LookupOrder;
 use App\Models\ChatConversation;
 use App\Support\HarborOrderIntent;
+use Laravel\Ai\Enums\Lab;
+use Tests\TestCase;
+
+pest()->extend(TestCase::class);
 
 test('a policy question does not ask for fictional order tools', function () {
     expect(HarborOrderIntent::matches('How long is the return window for unused items?'))->toBeFalse()
@@ -33,4 +37,21 @@ test('harbor chat exposes order tools only for a replacement case', function () 
         CheckStock::class,
         CreateReplacementRequest::class,
     ])->and($withTools->instructions())->toContain('When order tools are available');
+});
+
+test('harbor limits the no-reasoning setting to Luna policy replies', function () {
+    config(['supportflow.models.chat' => 'gpt-5.6-luna']);
+
+    $conversation = new ChatConversation;
+    $policyAgent = new SupportChatStreamAgent($conversation);
+    $replacementAgent = new SupportChatStreamAgent($conversation, 'case-id', 1);
+
+    expect($policyAgent->providerOptions(Lab::OpenAI))->toBe(['reasoning' => ['effort' => 'none']])
+        ->and($policyAgent->providerOptions('openai'))->toBe(['reasoning' => ['effort' => 'none']])
+        ->and($policyAgent->providerOptions('anthropic'))->toBe([])
+        ->and($replacementAgent->providerOptions(Lab::OpenAI))->toBe([]);
+
+    config(['supportflow.models.chat' => 'gpt-5.4']);
+
+    expect($policyAgent->providerOptions(Lab::OpenAI))->toBe([]);
 });

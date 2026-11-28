@@ -214,6 +214,18 @@ test('chat covers the unused return window and original box', function () {
         ->and(citedArticleSlugs($message))->toContain('return-window');
 });
 
+test('general Trail Pack return guidance does not turn the demo approval limit into store policy', function () {
+    $message = app(ChatService::class)->ask(evalDemoSession(), 'How long do I have to return my unused Trail Pack, do I need the original box, and can I get a prepaid label?');
+
+    expect($message->body)
+        ->toMatch('/30\s*days|30-day/i')
+        ->toMatch('/not required|not need|don.t need|carton/i')
+        ->toMatch('/prepaid.*label/is')
+        ->toMatch('/after.*approv/i')
+        ->not->toMatch('/\b100\b|price limit|cost limit/i')
+        ->and(citedArticleSlugs($message))->toContain('return-window');
+});
+
 test('chat declines an overdue Trail Pack return without offering an undocumented exception', function () {
     $message = app(ChatService::class)->ask(evalDemoSession(), 'My unused Trail Pack with tags arrived 40 days ago. Can I return it?');
 
