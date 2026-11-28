@@ -1,3 +1,17 @@
+## 2026-11-28 — Harbor chat latency candidate for local review
+
+The final local Docker build uses the default text verbosity and clarifies that the $100 rule governs approval in demo chat. Three live policy replays verified a cited answer to each question. Eight matched benchmark requests finished with citations, with first text at 1.01/2.67/7.15 s for warm solo, slowest of two, and slowest of four. The final live Harbor evaluation passed all 14 cases and 72 assertions, including the new return-policy regression. See [the timing breakdown](performance.md#harbor-first-text-profiling-on-one-local-worker--2026-11-28).
+
+Matched one-worker Docker timings on the same fictional question improved from 3.05/6.21/13.27 s to 0.87/2.58/6.39 s for warm solo, slowest of two and slowest of four. The clean retry completed eight cited replies after an earlier client run timed out on two requests. The local change uses the documented GPT-5.6 Luna no-reasoning setting only for tool-free OpenAI Harbor replies. See [the timing breakdown](performance.md#harbor-first-text-profiling-on-one-local-worker--2026-11-28). The isolated runtime is healthy with all timing probes removed.
+
+The final `composer test` run passed formatting, Rector, PHPStan and the regular suite with 1,133 passes, four skips and 11,425 assertions. This supersedes the earlier run with a tablet layout timeout and the stopped intermediate runs. A matched Forge confirmation remains pending after an authorized rollout. No commit, push or deployment was made.
+
+## 2026-11-28 — Package 5 live on Forge
+
+The initial GitHub Actions run stopped at Composer audit. Terry approved five scoped Symfony updates to 8.1.12: HttpFoundation, HttpKernel, Mailer, Routing and Serializer. Commit `677e375` changes only composer.lock. The locked audit found zero advisories. Local Composer and GitHub Actions run `46176661145` each passed with 1,132 tests, four optional skips and 11,420 assertions. The deploy job succeeded. A read-only Forge checkout check confirmed the exact released commit with no tracked drift, and the health, home, Harbor, Document chat, Invoice review, knowledge index and return-window routes all returned HTTP 200.
+
+Hosted capacity and the temporary two-worker comparison remain separate off-peak checks. The 150 deferred Package 6 files remain local. This verification note records post-deploy evidence for the next authorized documentation commit.
+
 ## 2026-11-28 — Package 5 final local verification
 
 Terry completed all 12 walkthrough steps and the optional Invoice review visual check. The final Composer gate passed all stages with 1,132 tests passed, four optional skips and 11,420 assertions. The initial live evaluation run passed 72 of 75 cases. Ask Lucid now asks for clarification before recommending a reset when the request conflicts about keeping or deleting uploaded files. The tent review and document warranty assertions now accept equivalent wording while retaining their factual checks. Each of the three affected live cases passed individually after the correction (17 assertions total). The existing one-worker local performance measurements remain the baseline. The Forge capacity comparison remains separate from the CI-gated deploy.

@@ -1,5 +1,33 @@
 # Performance
 
+## Harbor first-text profiling on one local worker — 2026-11-28
+
+A second clean one-worker run completed eight of eight cited replies. First text arrived in 1.35 s warm, up to 4.36 s with two concurrent visitors, and up to 6.57 s with four. The slowest reply in the four-visitor wave finished at 7.19 s. Both clean runs met the 2/5/8 s first-text targets. The Harbor scope regression covers the Luna OpenAI setting, tool-enabled replacement cases, other providers, and other models.
+
+Trialed [OpenAI's low text verbosity](https://developers.openai.com/api/docs/guides/latency-optimization#generate-fewer-tokens) on three fictional policy questions using the isolated local app. Completion took 1.20–1.79 s versus 1.54–1.87 s at the default verbosity in this small sample. Both settings could conflate demo chat approval with the store's return policy, so the trial was discarded and the agent instructions now separate the two. The final image answered all three policy questions with sources, including all three requested Trail Pack details without applying the $100 demo approval limit. The final one-worker timing wave completed eight cited replies. First text was 1.01/2.67/7.15 s for warm solo, slowest of two, and slowest of four. The last of four finished at 7.96 s.
+
+Rebuilt the isolated Docker runtime from deployed revision `677e375` with one worker and ran the same fictional missing-poles question used on Forge. All eight baseline replies completed with sources. First text took 3.05 s warm, 6.21 s for the slower of two overlapping requests, and 13.27 s for the slowest of four. Times are bounded samples, not latency percentiles.
+
+Temporary timing probes showed 10.42 s from send to controller entry for the slowest of four, compared with about 27–30 ms for requests admitted immediately. That interval includes local transport and middleware. The staggered starts closely followed the preceding streams finishing. For the last request, retrieval took 287 ms including 278 ms for embedding, then the interval from initiating the model stream to first provider text took 2.97 s. Database retrieval savings alone cannot account for the overlap gap.
+
+Compared the default medium reasoning effort with low and none on GPT-5.6 Luna. Low reached 10.13 s in its four-visitor wave. None reached 6.12 s with the probes. The candidate uses none for OpenAI GPT-5.6 Luna Harbor replies without a replacement case, leaving tool-enabled and other models on their defaults. It uses the [Laravel AI SDK provider options contract](https://laravel.com/docs/13.x/ai-sdk#provider-options) and [documented model reasoning levels](https://developers.openai.com/api/docs/models/gpt-5.6-luna).
+
+On the clean rebuilt candidate, the first confirmation wave hit two client timeouts in the four-visitor run while the live evaluation suite was also running. The cause is unproven. After the evaluations finished and local health recovered, the same clean run completed all eight replies with sources. First text was 0.87 s warm, 2.58 s for two and 6.39 s for four. This meets the 2/5/8 s targets in that local sample. The 55 focused streaming, return, and replacement cases passed with 313 assertions. All 13 live Harbor grounding evaluations passed with 66 assertions. The disposable probes, logs and host files were removed. Forge remains on the previous revision and still needs a matched confirmation after any authorized rollout.
+
+## Package 5 Forge worker comparison — 2026-11-28
+
+Owner authorized the live comparison during a quiet window. Revision `677e375` ran on the 1-vCPU, 961 MiB Forge VM. Used the existing Pest Stressless GET harness with persistent visitor cookies and 15-second plateaus after a four-route smoke at two visitors. All completed plateaus below had zero request failures. Numbers are successful requests/sec and request p95.
+
+- Four visitors, home: one worker 37.33 req/s and 181 ms, two workers 34.68 req/s and 144 ms.
+- Four visitors, knowledge index: one worker 29.47 req/s and 163 ms, two workers 27.06 req/s and 172 ms.
+- Four visitors, return-window article: one worker 32.98 req/s and 180 ms, two workers 24.67 req/s and 312 ms.
+- Eight visitors, home: one worker 37.67 req/s and 360 ms, two workers 37.49 req/s and 274 ms.
+- One worker at eight visitors: knowledge index 28.98 req/s and 407 ms, return-window article 33.25 req/s and 341 ms. At twelve visitors the knowledge index reached 522 ms p95, exceeding the 500 ms project budget. Retained eight as the highest fully measured passing plateau across the three routes in this run.
+
+The two-worker smoke passed. A live two-second VM sample during the two-worker GET run showed nonzero swap-out (2 KiB/s). Stopped the comparison before completing the remaining plateaus or chat waves, per the trial stop condition. The one-worker GET monitoring samples had no swap-out. Restored `--workers=1` in Forge, with one Supervisor process and 500 max requests unchanged. Verified the running Octane command, the same running queue PID, no swap-in or swap-out in fresh idle samples, and HTTP 200 on all four smoke routes.
+
+One worker completed all seven one-shot fictional Harbor chats across separate one-, two- and four-visitor waves. First visible delta was 4.89 s for the initial solo sample, up to 6.02 s with two visitors and up to 11.35 s with four. After rollback, two serial live answers finished with sources and first deltas of 2.38 and 2.33 s. Those samples exceed the project's warm 2 s solo and 5/8 s overlap targets. Two-worker chat timing was not measured in this trial.
+
 ## Package 5 local load, chat and memory verification — 2026-11-27
 
 On the isolated one-worker Octane/FrankenPHP stack, Pest Stressless passed all 19 smoke, normal load, higher load, stability and capacity cases. The run covered 35,469 read-only GETs with zero failures. All three representative pages met the 500 ms p95 budget at 24 virtual users (420 ms home, 437 ms knowledge index, 370 ms return-window article). At 32, their p95 values were 580, 596 and 513 ms. Latency set the limit in all three ladders. See the [Stressless measurement documentation](https://pestphp.com/docs/stress-testing).
