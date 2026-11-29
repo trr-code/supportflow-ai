@@ -67,7 +67,13 @@ test('lucid demo routes render the shared workspace and keep the older routes', 
     foreach (['workspaces.preview', 'documents.invoices'] as $route) {
         $this->get(route($route))->assertSee('Built for modern business workflows.')->assertSee(route('demo.environment').'#privacy', false)->assertDontSee(route('demo.environment').'#contact', false);
     }
-    $this->get(route('demo.tools'))->assertRedirect(route('demo.harbor', ['example' => 'replacement']));
+});
+
+test('the old ticket address carries the sample and subject into Harbor', function () {
+    $details = ['sample' => 'return', 'subject' => 'Trail Pack return'];
+
+    $this->get(route('tickets.create', [...$details, 'view' => 'chat']))
+        ->assertRedirectToRoute('demo.harbor', ['view' => 'ticket', ...$details]);
 });
 test('each demo side panel lists its own sources', function () {
     Livewire::test(DemoWorkspace::class)

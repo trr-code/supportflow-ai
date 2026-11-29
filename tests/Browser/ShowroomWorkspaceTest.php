@@ -836,14 +836,14 @@ test('the homepage has in-context guidance and aligned direct demo links', funct
         JS))->toBeTrue();
         expect($page->script("(() => { const hero = document.querySelector('.showroom-hero'), copy = document.querySelector('.showroom-hero-description'); return hero.getBoundingClientRect().top + parseFloat(getComputedStyle(hero, '::before').top) - copy.getBoundingClientRect().bottom; })()"))->toBeGreaterThanOrEqual(0);
     }
-    $seams = $page->script("(() => { const header = document.querySelector('.showroom-home-header').getBoundingClientRect(); const main = document.querySelector('.showroom-home > main').getBoundingClientRect(); const footer = document.querySelector('.showroom-home-footer'); return { top: main.top - header.bottom, bottom: footer.getBoundingClientRect().top - main.bottom, mist: getComputedStyle(footer, '::before').backgroundImage.includes('lucid-header-mist.png') }; })()");
+    $seams = $page->script("(() => { const header = document.querySelector('.showroom-home-header').getBoundingClientRect(); const main = document.querySelector('.showroom-home > main').getBoundingClientRect(); const footer = document.querySelector('.showroom-home-footer'); return { top: main.top - header.bottom, bottom: footer.getBoundingClientRect().top - main.bottom, mist: getComputedStyle(footer, '::before').backgroundImage.includes('lucid-footer-mist.png') }; })()");
     expect($seams['top'])->toEqual(0);
     expect($seams['bottom'])->toEqual(0);
     expect($seams['mist'])->toBeTrue();
     expect($page->script("parseFloat(getComputedStyle(document.querySelector('.showroom-home-footer')).paddingTop)"))->toEqual(54);
     expect($page->script("getComputedStyle(document.querySelector('.showroom-home')).getPropertyValue('--landing-hero-art').includes(window.location.origin)"))->toBeTrue();
     expect($page->script("getComputedStyle(document.querySelector('.showroom-home')).getPropertyValue('--landing-footer-art').includes(window.location.origin)"))->toBeTrue();
-    expect($page->script("getComputedStyle(document.querySelector('.showroom-hero'), '::before').backgroundImage.includes('lucid-hero-mist.png')"))->toBeTrue();
+    expect($page->script("getComputedStyle(document.querySelector('.showroom-hero'), '::before').backgroundImage.includes('lucid-hero-waves.png')"))->toBeTrue();
     expect($page->script("parseFloat(getComputedStyle(document.querySelector('.showroom-home-footer'), '::before').height)"))->toBeGreaterThanOrEqual(80);
     expect($page->script("getComputedStyle(document.querySelector('.showroom-home')).clipPath"))->toBe('none');
     expect($page->script("getComputedStyle(document.querySelector('.showroom-home-header')).borderRadius"))->toBe('0px');

@@ -1,5 +1,9 @@
 # Performance
 
+## Harbor chat before and after on Forge — 2026-11-28
+
+Measured the same fictional missing-poles question from the same client on one Octane worker, before (`677e375`) and after (`ca99b28`) rollout. Both complete waves finished eight cited replies. First text in seconds was 2.65 → 1.04 for warm solo, 6.87 → 2.12 for the slower of two overlapping visitors, and 12.48 → 5.97 for the slowest of four. The last of four finished at 12.98 → 6.46 s. These are observed samples, and the updated results met the 2/5/8 s targets. A 500 during setup on the first post-deploy attempt cleared before the complete retry. Three separate policy replays verified grounded return guidance, conditional replacement options, and the overdue-return outcome.
+
 ## Harbor first-text profiling on one local worker — 2026-11-28
 
 A second clean one-worker run completed eight of eight cited replies. First text arrived in 1.35 s warm, up to 4.36 s with two concurrent visitors, and up to 6.57 s with four. The slowest reply in the four-visitor wave finished at 7.19 s. Both clean runs met the 2/5/8 s first-text targets. The Harbor scope regression covers the Luna OpenAI setting, tool-enabled replacement cases, other providers, and other models.

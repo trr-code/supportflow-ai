@@ -1,5 +1,17 @@
 # Manual regression checklist
 
+## Package 6 final live walkthrough
+
+Run this on the live revision confirmed for review after local validation and any authorized rollout. Record the device, browser, and any step that looks wrong. The agent runs automated checks and verifies the hosted revision.
+
+1. **Home and navigation.** Confirm the purple waves at the top and gray mist above the footer. Open each demo, Help, and a policy. On phone and tablet, try portrait and landscape and check that the keyboard, navigation, and primary controls fit.
+2. **Harbor and Ask Lucid.** Use fictional questions. Check that Send clears the composer once, Stop leaves usable controls, and a Harbor source opens and returns you to the chat. Recheck the previously reported Samsung Ask Lucid behavior.
+3. **Document chat and Invoice review.** Check the empty Document chat layout above Open a previous workspace. Use the Desktop Document-Chat-Test-Pack and Lucid Invoice Practice if the device file picker or downloads need a real sample. Check the review controls and that a PDF or export opens on the device.
+4. **Tickets and Agent desk.** Check that ticket creation, status, and review controls fit and remain reachable. Reuse prior functional evidence unless a change or observed issue calls for repeating the complete workflow.
+5. **Microphone.** Check the quiet waveform, Stop and resume, and that speech stays in its original draft. Record what happens when switching apps on Samsung as a device observation.
+
+Existing detailed cases below supply follow-up steps when a problem needs reproduction.
+
 Status of each Stage 0–7 and P0–P3 item lives in [release-readiness.md](release-readiness.md). This file is the click-path. A local pass is not Forge verification. A Forge deploy is not readiness to show clients.
 
 Run this after automated Pest Feature/Unit tests and local `composer test:evals` pass. Do not deploy from this checklist. Use the seeded Harbor catalog as the authority—not an earlier chatbot answer.

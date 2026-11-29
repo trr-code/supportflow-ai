@@ -17,7 +17,7 @@
         @if (request()->routeIs('home'))
             <div
                 class="showroom-home"
-                style="--landing-hero-art: url('{{ asset('images/lucid-hero-mist.png') }}'); --landing-footer-art: url('{{ asset('images/lucid-header-mist.png') }}');"
+                style="--landing-hero-art: url('{{ asset('images/lucid-hero-waves.png') }}'); --landing-footer-art: url('{{ asset('images/lucid-footer-mist.png') }}');"
             >
                 <header class="showroom-home-header showroom-dark">
                     <a href="{{ route('home') }}" wire:navigate aria-label="Lucid home"><x-lucid.wordmark /></a>

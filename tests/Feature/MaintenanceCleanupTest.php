@@ -160,6 +160,13 @@ test('cleanup is scheduled with overlap protection and keeps the existing demo c
     }
 });
 
+test('failed queue jobs are scheduled for daily pruning', function () {
+    $event = collect(Schedule::events())->first(fn ($event): bool => str_ends_with((string) $event->command, 'queue:prune-failed'));
+
+    expect($event)->not->toBeNull();
+    expect($event->expression)->toBe('0 0 * * *');
+});
+
 test('the detached article sweep preserves unrelated drafts and still removes generated private leftovers', function () {
     $draft = KnowledgeArticle::query()->create([
         'title' => 'Draft', 'slug' => 'my-unfinished-policy', 'category' => 'general',

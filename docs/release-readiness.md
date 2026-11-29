@@ -1,10 +1,51 @@
-## 2026-11-28 — Harbor chat latency candidate for local review
+## 2026-11-29 — Package 6 first cleanup batch
+
+Terry approved the first local code, test, and instruction cleanup batch. Package 5 remains closed and Forge remains on the verified one-worker release. The Package 6 cleanup batch is local. The physical-device walkthrough and reusable new-project workflow are later closeout steps.
+
+Terry approved retiring all three local Package 4 recovery references after comparison with the published release. Verified that the references were removed and that the shipped commit `2c5ad72` remains reachable from `main`.
+
+The full Composer gate passed again after the artwork renames and final local cleanup, with 1,135 tests passed, four optional skips, and 11,427 assertions. The [Package 6 live walkthrough](manual-regression.md#package-6-final-live-walkthrough) is ready for the verified release. Commit, push, and rollout are pending owner authorization.
+
+Terry approved removing the two obsolete local Northstar handbook downloads from `public`. The Docker exclusion for those two files was retired. Use the current Desktop Document-Chat-Test-Pack and Lucid Invoice Practice for the walkthrough. Keep the reusable image-generation and design-review methods in the eventual workflow notes.
+
+### Design decisions for the reusable workflow
+
+The local homepage artwork now uses `public/images/lucid-hero-waves.png` for the purple waves and `public/images/lucid-footer-mist.png` for the footer clouds. Both assets retained their original hashes, and the focused homepage browser run passed 20 tests and 621 assertions. Older filenames in historical checkpoints describe the artwork before this rename.
+
+Terry approved deleting the 148 untracked local design PNGs, then separately approved deleting the two remaining tracked design copies, `lucid-design/lucid-waves.png` and `lucid-design/lucid-starburst.png`. All three served files under `public/images` had matching hashes before and after the design cleanup. Older screenshot references below and in the audit are historical.
+
+- Start from a concept and specify the role of the artwork, its placement, palette, contrast, and edge treatment. For Lucid's hero, the generation prompt isolated the purple swoosh, removed interface text, and faded the lower edge into white. For the workspace transition, it asked for asymmetric white mist against charcoal with no interface elements.
+- Generate the artwork separately from the interface. Wire the selected asset into the shared layout, then inspect the actual page at desktop and phone sizes. Check readability, clipping, navigation, and usable control states before asking for visual approval.
+- Record the prompt intent, the approved choice, and the rendered checks in text. Historical screenshot filenames are evidence from that iteration. Carry the decision forward in the workflow notes.
+
+Removed the unused queued demo pruning class after read-only Herd and Forge checks each found zero pending or failed records for that class. The scheduled pruning command still calls the existing service. Kept the dedicated tools redirect test, added ticket redirect and daily failed-queue schedule checks, and consolidated cleanup and verification guidance. The first full run reported one desktop ticket browser failure (`fluxModal is not defined`). The focused rerun passed all 101 tests and 1,232 assertions. The owner-requested full rerun passed Pint, Blade formatting, Rector, PHPStan, and Pest with 1,135 passes, four skips, and 11,427 assertions. The browser error did not recur. AI, streaming, and performance behavior were unchanged by this batch, so the prior live evidence remains applicable.
+
+## 2026-11-28 — Package 5 closed and Package 6 handoff
+
+Terry closed Package 5 after the one-worker Forge results met all three Harbor latency targets and the sampled live answers preserved the expected policy conditions and citations. Keep one Octane worker. The ten-query figure was an optimization target. Further query reduction and a Redis migration are outside the Package 5 closeout.
+
+Package 6 covers the remaining F13–F14 work in the [system-design audit](system-design-audit.md): reconcile active instructions and current status, inventory the 148 local design files and two practice downloads, and prepare a reference-checked keep/archive/remove list with recovery options before any deletion. Include Terry's manual review in the cleanup handoff. Review the Package 4 recovery references separately and preserve approved design evidence. Internal naming changes remain deferred.
+
+### Start the next conversation here
+
+1. Open the existing SupportFlow AI workspace at `C:\Users\trrla\Herd\supportflow-ai`. Start with [AGENTS.md](../AGENTS.md), this handoff, the [rules index](../.ai/rules/index.md), the matching rules, and audit findings F13–F14. Use the latest owner decisions and applicable official documentation. Older checkpoints remain as history. Check `git status` and preserve the local post-deploy notes and deferred artifacts.
+2. Read both [change-cleanup.md](../.ai/guidelines/change-cleanup.md) and [testing-verification.md](../.ai/guidelines/testing-verification.md). The first is the cleanup rule Terry calls the trash rule. Remove temporary probes, diagnostics and abandoned work from your own changes. Check references and ownership before proposing removals of existing files. Review how both guides and their links can be organized together during F13, with one authoritative instruction per concern.
+3. Check current access early. Confirm the Docker engine and project are accessible with `docker compose --env-file .env.docker ps`. Use the [documented isolated test profile](../README.md) if Docker verification is needed. Preserve Herd and Docker data volumes. Confirm Forge read-only access with the Windows OpenSSH command in [forge.md](forge.md), then check the live revision, one-worker configuration and public `/up`. The last Forge CLI log request rejected its API token, while SSH and public health worked. Report any current access blocker and keep credentials out of logs and notes.
+4. Begin with the inventory and bring Terry the proposed removals and recovery options before deleting existing artifacts or retiring backup refs. The agent runs the relevant checks. For instruction-only changes, verify links, rule index coverage and the diff. For app changes, run affected tests and the documented full `composer test` gate before an authorized release. Keep existing tests meaningful and preserve the Package 5 test evidence. Forge access checks are read-only. A later push or deploy needs authorization for that batch.
+
+## 2026-11-28 — Harbor chat latency verified on Forge
+
+GitHub Actions run [46200615902](https://github.com/trr-code/supportflow-ai/actions/runs/46200615902) passed with 1,133 tests, four skips and 11,425 assertions. The dependent deploy job submitted `ca99b28`. Read-only SSH confirmed the exact commit, a clean tracked checkout, refreshed assets and config, a restarted queue process, and one Octane worker. All seven public smoke routes returned 200. The Forge CLI rejected its API token, so verification used SSH and the public routes.
+
+The first chat benchmark attempt received one 500 on visitor setup shortly after the deploy request. A fresh route check returned 200 and the full retry completed eight cited replies. The matched Forge first-text timings went from 2.65/6.87/12.48 s before rollout to 1.04/2.12/5.97 s after it, for warm solo, slower of two, and slowest of four. All three after-rollout timings met the 2/5/8 s targets. Three subsequent policy replays preserved the required conditions and citations. See [the performance results](performance.md#harbor-chat-before-and-after-on-forge--2026-11-28).
+
+## 2026-11-28 — Harbor chat latency validation before rollout
 
 The final local Docker build uses the default text verbosity and clarifies that the $100 rule governs approval in demo chat. Three live policy replays verified a cited answer to each question. Eight matched benchmark requests finished with citations, with first text at 1.01/2.67/7.15 s for warm solo, slowest of two, and slowest of four. The final live Harbor evaluation passed all 14 cases and 72 assertions, including the new return-policy regression. See [the timing breakdown](performance.md#harbor-first-text-profiling-on-one-local-worker--2026-11-28).
 
 Matched one-worker Docker timings on the same fictional question improved from 3.05/6.21/13.27 s to 0.87/2.58/6.39 s for warm solo, slowest of two and slowest of four. The clean retry completed eight cited replies after an earlier client run timed out on two requests. The local change uses the documented GPT-5.6 Luna no-reasoning setting only for tool-free OpenAI Harbor replies. See [the timing breakdown](performance.md#harbor-first-text-profiling-on-one-local-worker--2026-11-28). The isolated runtime is healthy with all timing probes removed.
 
-The final `composer test` run passed formatting, Rector, PHPStan and the regular suite with 1,133 passes, four skips and 11,425 assertions. This supersedes the earlier run with a tablet layout timeout and the stopped intermediate runs. A matched Forge confirmation remains pending after an authorized rollout. No commit, push or deployment was made.
+The final `composer test` run passed formatting, Rector, PHPStan and the regular suite with 1,133 passes, four skips and 11,425 assertions. This supersedes the earlier run with a tablet layout timeout and the stopped intermediate runs.
 
 ## 2026-11-28 — Package 5 live on Forge
 

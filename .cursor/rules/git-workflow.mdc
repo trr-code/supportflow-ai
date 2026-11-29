@@ -1,20 +1,10 @@
 ---
-description: Conventional commit messages with lowercase type and Capitalized imperative
+description: Follow the repository's current Git workflow and commit message rules
 alwaysApply: true
 ---
 
 # Git workflow
 
-- Initial history lives on `main`. After GitHub and Forge track `main`, use GitHub Flow: short-lived branches, PR into `main`, merge, delete the branch.
+- Follow [the current main and Forge workflow](../../.ai/rules/workflows.md) and [the project commit message rules](../../.ai/rules/00-project.md). Obtain owner authorization before committing, pushing, or deploying.
 - Never `git init` outside this project folder.
 - Do not backdate commits.
-
-## Commit messages
-
-Use Conventional Commits with this house style:
-
-- Lowercase type (`feat`, `fix`, `chore`, `ci`, `docs`, `test`, `refactor`)
-- Capitalized imperative description
-- No trailing period
-
-Examples: `feat: Add grounded knowledge assistant`, `test: Add workflow, security, and AI coverage`.
