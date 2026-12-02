@@ -1,3 +1,7 @@
+## 2026-12-02 — Package 6 walkthrough follow-up
+
+The Harbor portrait alignment fix is in `8132c19`. Its first GitHub run stopped at the new `ws` advisory. Terry approved the needed update. Commit `4178a11` updates only the locked `ws` entry to 8.23.1, and `b21eae3` replaces the browser and touch icons with the approved Lucid favicon. A clean npm install and audit reported zero vulnerabilities, the build succeeded, and the full Composer gate passed with 1,135 tests, four optional skips, and 11,427 assertions. The first push of the combined fix did not produce a GitHub Actions run. Forge verification and Terry's Samsung portrait recheck are pending.
+
 ## 2026-11-29 — Package 6 first cleanup batch
 
 Terry approved the first local code, test, and instruction cleanup batch. Package 5 remains closed and Forge remains on the verified one-worker release. The Package 6 cleanup batch is local. The physical-device walkthrough and reusable new-project workflow are later closeout steps.
