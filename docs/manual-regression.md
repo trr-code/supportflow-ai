@@ -12,6 +12,9 @@ Run this on the live revision confirmed for review after local validation and an
 
 Existing detailed cases below supply follow-up steps when a problem needs reproduction.
 
+- **Walkthrough results (2026-12-02):** Terry completed checks #1–#9 and #11. The tablet, desktop keyboard focus, and other #10 layout checks passed. On Samsung in portrait, Harbor's three suggested questions sat farther right than the welcome bubble and composer. All three now share one narrow-screen inset. The focused browser run passed across five phone and tablet sizes. Rendered checks confirmed the shared left edge at 384 × 740, 740 × 384, and 1440 × 900. Terry's Samsung portrait recheck on Forge is pending.
+- **Samsung app switching (#12):** Dictation was still active on return, and only the phrase spoken before switching apps was retained. This repeats the earlier device observation.
+
 Status of each Stage 0–7 and P0–P3 item lives in [release-readiness.md](release-readiness.md). This file is the click-path. A local pass is not Forge verification. A Forge deploy is not readiness to show clients.
 
 Run this after automated Pest Feature/Unit tests and local `composer test:evals` pass. Do not deploy from this checklist. Use the seeded Harbor catalog as the authority—not an earlier chatbot answer.

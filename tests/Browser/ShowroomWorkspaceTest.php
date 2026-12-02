@@ -36,6 +36,12 @@ test('stacked customer support keeps every suggested question and the composer r
         (() => {
             const panel = document.querySelector('.showroom-support-panel').getBoundingClientRect();
             const dock = document.querySelector('.chat-dock-panel').getBoundingClientRect();
+            const welcomeLeft = document.querySelector('.showroom-message-bubble.is-assistant').getBoundingClientRect().left;
+            const questionsLeft = document.querySelector('.harbor-starter-question').getBoundingClientRect().left;
+            const composerLeft = document.querySelector('.showroom-composer').getBoundingClientRect().left;
+            if (Math.abs(questionsLeft - welcomeLeft) > 1 || Math.abs(questionsLeft - composerLeft) > 1) {
+                return false;
+            }
             return [...document.querySelectorAll('.harbor-starter-question, .showroom-composer')].every(el => {
                 const box = el.getBoundingClientRect();
                 return box.top >= dock.top && box.bottom <= dock.bottom + 1 && box.bottom <= panel.bottom + 1;

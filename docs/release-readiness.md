@@ -4,7 +4,7 @@ Terry approved the first local code, test, and instruction cleanup batch. Packag
 
 Terry approved retiring all three local Package 4 recovery references after comparison with the published release. Verified that the references were removed and that the shipped commit `2c5ad72` remains reachable from `main`.
 
-The full Composer gate passed again after the artwork renames and final local cleanup, with 1,135 tests passed, four optional skips, and 11,427 assertions. The [Package 6 live walkthrough](manual-regression.md#package-6-final-live-walkthrough) is ready for the verified release. Commit, push, and rollout are pending owner authorization.
+The full Composer gate passed again after the artwork renames and final local cleanup, with 1,135 tests passed, four optional skips, and 11,427 assertions. Terry authorized rollout. [GitHub Actions run 46305485985](https://github.com/trr-code/supportflow-ai/actions/runs/46305485985) passed tests and deployment for `a34a844`. Forge SSH confirmed the exact revision and the deployment log confirmed worker reload and queue restart. Seven public routes and both renamed artwork URLs returned HTTP 200. Early homepage responses during rollout still named the old artwork. The completed rollout served both new names on the public homepage. The [Package 6 live walkthrough](manual-regression.md#package-6-final-live-walkthrough) is ready for Terry.
 
 Terry approved removing the two obsolete local Northstar handbook downloads from `public`. The Docker exclusion for those two files was retired. Use the current Desktop Document-Chat-Test-Pack and Lucid Invoice Practice for the walkthrough. Keep the reusable image-generation and design-review methods in the eventual workflow notes.
 

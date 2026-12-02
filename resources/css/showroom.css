@@ -333,8 +333,9 @@ body.lucid-showroom:has(.showroom-secondary) { height: auto; max-height: none; o
     .showroom-task-header > p { font-size: .875rem; line-height: 1.5; }
     .showroom-view-switch { gap: 10px; margin-top: 12px; }
     .showroom-view-switch button { padding-inline: 4px; font-size: .875rem; gap: 6px; }
-    .showroom-chat-host form { padding: 12px 12px 16px; }
-    .showroom-chat-host [data-chat-transcript] { padding: 16px; }
+    .showroom-chat-host { --showroom-content-inset: 16px; }
+    .showroom-chat-host form { padding-block: 12px 16px; }
+    .showroom-chat-host [data-chat-transcript] { padding-block: 16px; }
     .showroom-chat-welcome { padding-top: 14px; }
     .showroom-chat-welcome > svg { width: 52px; height: 52px; margin-bottom: 12px; }
     .showroom-chat-welcome p { font-size: .875rem; }
