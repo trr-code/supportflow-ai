@@ -1,6 +1,29 @@
+## 2026-12-03 — Final closeout checklist
+
+Use this checklist for current status. The Stages 0–7 and P0–P3 tables below preserve the evidence and scope of the original review.
+
+- [x] Live showroom walkthrough. Embedded Document chat passed a real upload and citation check. Embedded Invoice review passed original PDF, 24 extracted items, and CSV export. Customer support, Agent desk, and customer ticket status passed. Samsung, tablet and desktop layout checks passed after the Harbor portrait correction. Live Samsung dictation passed stop/resume. The app-switch check recorded that dictation stayed active and only the phrase spoken before switching appeared. Standalone upload and invoice routes have automated coverage. The owner walkthrough exercised the embedded routes.
+- [x] Release. GitHub Actions run 46949397685 passed and Forge deployed `7ca5284`. The owner verified the live Samsung alignment and the Lucid Messenger icon.
+- [x] Expiration rules and current backlog. Deployed document workspaces and invoice reviews both expire after seven days. Access checks enforce the stored deadline and purge jobs are scheduled every 15 minutes. Forge lists the scheduler as installed every minute. A read-only live count found zero unpurged workspaces and zero invoices more than 15 minutes overdue. The most recent workspace purge marker matched a scheduled quarter-hour. Forge displays no scheduler heartbeat, so continuous execution and alert delivery remain unverified. Temporary uploads have a separate 24-hour threshold with hourly cleanup. The 72-hour example was a fictional rehearsal refund policy. The six focused lifecycle and metadata suites passed 119 tests.
+- [x] SEO review. Live home, Harbor, Document chat, Invoice review, and Policies have distinct titles, descriptions and canonical links. Standalone Preview and Invoice review send noindex. Workflow, Safety and Privacy have titles and headings but lack descriptions and canonicals. No sitemap or social preview image was found. These are optional decisions for a directly shared demo. Agent/login/settings crawl guidance and search-engine indexing status are separate from access control. No metadata edits approved.
+- [ ] Accessibility. Existing rendered browser checks passed 66 tests, including focus visibility, citation keyboard interaction and control sizing. A fresh Chromium keyboard check across ten initial page states at 390 and 1440 pixels found one main landmark per page, Skip to content as the first Tab stop, and no page-wide horizontal overflow. The owner walkthrough provides additional device and keyboard evidence. End-to-end screen-reader verification and a broader contrast/keyboard review of interactive states remain open. No accessibility edits approved.
+- [ ] Backups and outage alerts. Forge locks managed database backups and server monitoring behind Business. No separate off-server backup or restore is verified. The no-new-subscription option is a PostgreSQL dump plus a copy of private uploads on encrypted storage already owned, with an isolated restore check and an agreed short retention period. UptimeRobot Free can check public `/up` every five minutes and email on outages. Monitor setup and delivery testing are pending.
+- [x] Owner scope decisions. Drop cost review and custom toast. Keep the existing contact UI. Prospective clients can reply in the Upwork conversation.
+
+### Portfolio release follow-up
+
+- Terry chose to defer backups and secondary SEO changes for the directly shared portfolio demo.
+- The workspace purge schedule supports a success-only [Forge heartbeat](https://laravel.com/forge/docs/resources/scheduler#heartbeats). Configure a site heartbeat with `*/15 * * * *` and a ten-minute grace period, then set the private URL as `SUPPORTFLOW_WORKSPACE_CLEANUP_HEARTBEAT_URL` in Forge. Verify that Forge receives a ping from a scheduled cleanup. The public `/up` endpoint is monitored separately.
+- For outage alerts, use UptimeRobot Free with an HTTP monitor for `/up`, attach the owner's email, and verify delivery with a separate test monitor. Account sign-in and delivery verification are pending.
+- The basic accessibility spot-check found named controls in the main content of Harbor, Document chat, and Invoice review at 390 and 1440 pixels. The first Tab reached Skip to content and none of the six views had page-wide horizontal overflow. The sampled desktop text over solid backgrounds met contrast thresholds. This check inspected the browser accessibility tree. An audible screen-reader check is separate.
+
 ## 2026-12-02 — Package 6 walkthrough follow-up
 
-The Harbor portrait alignment fix is in `8132c19`. Its first GitHub run stopped at the new `ws` advisory. Terry approved the needed update. Commit `4178a11` updates only the locked `ws` entry to 8.23.1, and `b21eae3` replaces the browser and touch icons with the approved Lucid favicon. A clean npm install and audit reported zero vulnerabilities, the build succeeded, and the full Composer gate passed with 1,135 tests, four optional skips, and 11,427 assertions. The first push of the combined fix did not produce a GitHub Actions run. Forge verification and Terry's Samsung portrait recheck are pending.
+Terry confirmed the Samsung portrait alignment fix and that the new Lucid icon appeared in his Messenger link preview. The live walkthrough is complete. Checks #1–#11 passed. Check #12 reproduced the known Samsung background-dictation observation, with the pre-switch words retained and the phrase spoken in another app absent. No further owner checks are pending. The [reusable project workflow](project-workflow.md) records the build, verification, release, and walkthrough process.
+
+The Harbor portrait alignment fix is in `8132c19`. Its first GitHub run stopped at the new `ws` advisory. Terry approved the needed update. Commit `4178a11` updates only the locked `ws` entry to 8.23.1, and `b21eae3` replaces the browser and touch icons with the approved Lucid favicon. A clean npm install and audit reported zero vulnerabilities, the build succeeded, and the full Composer gate passed with 1,135 tests, four optional skips, and 11,427 assertions.
+
+[GitHub Actions run 46949397685](https://github.com/trr-code/supportflow-ai/actions/runs/46949397685) passed tests and deployed `7ca5284`. SSH confirmed the exact revision and the deployment log showed the worker reload and queue restart. Public health and Harbor returned HTTP 200 after the reload. The stylesheet referenced by Harbor contains the narrow-screen alignment rule, and the public favicon matches the approved local file. Terry's Samsung portrait recheck passed after rollout.
 
 ## 2026-11-29 — Package 6 first cleanup batch
 
@@ -2221,7 +2244,7 @@ Verification: 66 affected feature tests passed (587 assertions), including real 
 
 Reference patterns: [Intercom document uploads](https://www.intercom.com/help/en/articles/8124534-upload-and-manage-documents), [Freshdesk AI-agent setup and preview](https://support.freshdesk.com/support/solutions/articles/50000011519-set-up-ai-agent), and [Zendesk sandbox testing](https://support.zendesk.com/hc/en-us/articles/6150628316058-About-Zendesk-sandbox-environments). Sample invoice extraction is our showroom convenience, not a vendor-mandated standard.
 
-Living status of Stages 0–7 and P0–P3. The showroom follow-on plan is the historical gate; this file is the operator checklist. Last updated **2026-10-31** during package 3 showroom implementation.
+Historical status of Stages 0–7 and P0–P3 as of **2026-10-31**. See the [final closeout checklist](#2026-12-03--final-closeout-checklist) for current status.
 
 ## Future capability scope from the owner walkthrough — 2026-10-31
 

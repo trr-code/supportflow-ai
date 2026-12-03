@@ -9,7 +9,12 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('demo:prune-stale')->everyFifteenMinutes()->withoutOverlapping();
-Schedule::command('workspaces:purge-expired')->everyFifteenMinutes()->withoutOverlapping();
+$workspaceCleanupHeartbeatUrl = config('supportflow.workspaces.cleanup_heartbeat_url');
+
+Schedule::command('workspaces:purge-expired')
+    ->everyFifteenMinutes()
+    ->withoutOverlapping()
+    ->pingOnSuccessIf(filled($workspaceCleanupHeartbeatUrl), $workspaceCleanupHeartbeatUrl);
 Schedule::command('invoices:purge-expired')->everyFifteenMinutes()->withoutOverlapping();
 Schedule::command('uploads:purge-temporary --execute')->hourly()->withoutOverlapping();
 Schedule::command('uploads:purge-orphans --execute')->daily()->withoutOverlapping();
