@@ -9,9 +9,11 @@ use App\Models\SupplierInvoice;
 use App\Models\Workspace;
 use App\Services\SupplierInvoicePurgeService;
 use App\Services\WorkspacePurgeService;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Sleep;
 use Illuminate\Support\Str;
 
 function maintenanceAiRun(AiRunStatus $status, int $daysAgo): AiRun
@@ -158,6 +160,34 @@ test('cleanup is scheduled with overlap protection and keeps the existing demo c
         expect($event->expression)->toBe($expression);
         expect($event->withoutOverlapping)->toBeTrue();
     }
+});
+
+test('workspace cleanup reports success to Forge and retries transient check-in errors', function () {
+    $url = 'https://heartbeat.example.test/workspaces';
+    config(['supportflow.workspaces.cleanup_heartbeat_url' => $url]);
+    Sleep::fake();
+    Http::preventStrayRequests()->fake([$url => Http::sequence()->pushStatus(500)->pushStatus(503)->pushStatus(204)]);
+
+    $event = collect(Schedule::events())->firstOrFail(fn ($event): bool => str_ends_with((string) $event->command, 'workspaces:purge-expired'));
+    $event->finish(app(), 1);
+    Http::assertNothingSent();
+
+    $event->finish(app(), 0);
+    Http::assertSentCount(3);
+});
+
+test('workspace cleanup does not retry a rejected heartbeat and keeps its URL out of the warning', function () {
+    $url = 'https://heartbeat.example.test/private-token';
+    config(['supportflow.workspaces.cleanup_heartbeat_url' => $url]);
+    Sleep::fake();
+    Http::preventStrayRequests()->fake([$url => Http::response(status: 403)]);
+    Log::spy();
+
+    $event = collect(Schedule::events())->firstOrFail(fn ($event): bool => str_ends_with((string) $event->command, 'workspaces:purge-expired'));
+    $event->finish(app(), 0);
+
+    Http::assertSentCount(1);
+    Log::shouldHaveReceived('warning')->once()->with('Forge did not accept the workspace cleanup heartbeat.', ['status' => 403]);
 });
 
 test('failed queue jobs are scheduled for daily pruning', function () {
